@@ -1,0 +1,316 @@
+/* Reseteo básico */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212; /* Fondo oscuro */
+    padding: 20px 0; /* Espacio arriba y abajo en toda la página */
+}
+
+/* Contenedor principal para centrar y limitar el ancho */
+.banner-container {
+    position: relative;
+    width: 90%; /* Ocupa el 90% del ancho de la pantalla en celulares */
+    max-width: 1000px; /* Ancho máximo en monitores grandes */
+    margin: 0 auto; /* Magia para centrar horizontalmente */
+    height: 45vh; /* Altura responsiva */
+    min-height: 220px; /* Altura mínima para pantallas chicas */
+    max-height: 450px; /* Altura máxima para pantallas grandes */
+    overflow: hidden;
+    border-radius: 12px; /* Esquinas redondeadas estéticas */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); /* Sombra suave para darle profundidad */
+}
+
+/* Estilo para cada slide */
+.banner-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out; /* Desvanecimiento suave */
+    z-index: 1;
+}
+
+/* Clase activa que muestra el slide */
+.banner-slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Ajuste inteligente de la imagen */
+.banner-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+    object-position: center; /* Mantiene el centro enfocado */
+}
+
+/* Ajustes finos para celulares */
+@media (max-width: 768px) {
+    body {
+        padding: 10px 0; /* Menos espacio exterior en móviles */
+    }
+    .banner-container {
+        width: 92%; /* Se expande un poquito más en pantallas pequeñas */
+        height: 30vh; /* Altura adaptada para celulares */
+        border-radius: 8px; /* Redondeado más sutil en pantallas chicas */
+    }
+}
+
+/* --- Sección del Artista --- */
+.artist-section {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto; /* Separación con el banner y centrado */
+    text-align: center;
+    padding: 0 10px;
+}
+
+/* Título con animación de cambio de color y brillo */
+.animated-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    /* Aplicamos la animación personalizada creada abajo */
+    animation: colorShift 6s infinite alternate ease-in-out;
+}
+
+/* Descripción del Artista */
+.artist-description {
+    color: #cccccc; /* Gris claro para lectura cómoda */
+    font-size: 1.15rem;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: justify; /* Alineación justificada estética */
+}
+
+/* Resaltado de texto importante */
+.artist-description strong {
+    color: #ffffff;
+}
+
+/* --- Animación de Brillo y Cambio de Color (Efecto Neón) --- */
+@keyframes colorShift {
+    0% {
+        color: #ffffff;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    33% {
+        color: #8a2be2; /* Violeta / Púrpura */
+        text-shadow: 0 0 10px #8a2be2, 0 0 30px rgba(138, 43, 226, 0.6);
+    }
+    66% {
+        color: #00f2fe; /* Azul cian / Neón */
+        text-shadow: 0 0 10px #00f2fe, 0 0 30px rgba(0, 242, 254, 0.6);
+    }
+    100% {
+        color: #ff007f; /* Rosa / Fucsia */
+        text-shadow: 0 0 10px #ff007f, 0 0 30px rgba(255, 0, 127, 0.6);
+    }
+}
+
+/* Ajustes de tamaño para pantallas de celulares */
+@media (max-width: 768px) {
+    .artist-section {
+        margin: 25px auto;
+    }
+    .animated-title {
+        font-size: 2.3rem; /* Título un poco más pequeño en móviles */
+    }
+    .artist-description {
+        font-size: 1rem;
+        line-height: 1.6;
+        text-align: center; /* En celular se lee mejor centrado */
+    }
+}
+
+
+/* --- Sección de Álbumes --- */
+.albums-section {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto; /* Espaciado arriba y abajo */
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Separación entre cada tarjeta de álbum */
+}
+
+/* Tarjeta contenedora del álbum */
+.album-card {
+    background-color: #1a1a1a; /* Fondo gris oscuro para la tarjeta */
+    border: 1px solid #333333; /* Borde sutil */
+    border-radius: 12px;
+    display: flex; /* Alinea portada a la izquierda y texto a la derecha */
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima de la tarjeta */
+.album-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 242, 254, 0.2); /* Sutil destello azul */
+}
+
+/* Recuadro de la imagen de portada */
+.album-cover {
+    width: 250px;
+    height: 250px;
+    flex-shrink: 0; /* Evita que la imagen se achique si hay mucho texto */
+    background-color: #252525;
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la foto perfectamente en el cuadrado */
+}
+
+/* Contenedor del texto (Información del álbum) */
+.album-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el texto verticalmente */
+}
+
+/* Título del álbum */
+.album-title {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+/* Fecha de lanzamiento */
+.album-date {
+    color: #00f2fe; /* Color cian vibrante acorde al estilo anterior */
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+/* Descripción corta del álbum */
+.album-text {
+    color: #bbbbbb;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* --- Adaptación Responsive para Celulares --- */
+@media (max-width: 768px) {
+    .album-card {
+        flex-direction: column; /* Apila la imagen arriba y la info abajo */
+    }
+
+    .album-cover {
+        width: 100%; /* La imagen toma todo el ancho de la tarjeta */
+        height: 280px; /* Altura fija para la portada en celular */
+    }
+
+    .album-info {
+        padding: 20px;
+        text-align: center; /* Centra el texto para mejor lectura en móviles */
+    }
+
+    .album-title {
+        font-size: 1.5rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- Pie de Página --- */
+.main-footer {
+    width: 100%;
+    padding: 40px 0;
+    margin-top: 60px;
+    border-top: 1px solid #222222; /* Línea divisoria muy sutil */
+    text-align: center;
+}
+
+.footer-text {
+    color: #888888; /* Gris oscuro para el texto normal */
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+}
+
+/* Nombre del creador con efecto animado de luces y colores */
+.creator-highlight {
+    font-weight: bold;
+    text-transform: uppercase;
+    /* Reutilizamos la animación colorShift que creamos para el título principal */
+    animation: colorShift 6s infinite alternate ease-in-out;
+}
+
+/* Ajuste responsive por si el texto es muy largo en pantallas chicas */
+@media (max-width: 768px) {
+    .main-footer {
+        padding: 30px 10px;
+        margin-top: 40px;
+    }
+    .footer-text {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+}
